@@ -1,0 +1,63 @@
+name: Import VeloCY source
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/import-velocy.yml'
+permissions:
+  contents: write
+concurrency:
+  group: velocy-source-import
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reassemble, verify and extract source
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib, pathlib, zipfile, tempfile, shutil, stat
+          root = pathlib.Path.cwd()
+          with tempfile.TemporaryDirectory() as tmp:
+              archive = pathlib.Path(tmp) / 'source.zip'
+              with archive.open('wb') as out:
+                  for i in range(1, 4):
+                      with zipfile.ZipFile(root / f'Velocy-part-{i:02d}.zip') as part:
+                          with part.open(f'Velocy-repository-import.zip.part{i:02d}') as src:
+                              shutil.copyfileobj(src, out)
+              assert hashlib.sha256(archive.read_bytes()).hexdigest() == 'a9ad22f7ee265954725a66d70af0d019faa6da5c4aaf0f9f53a06999683185ce'
+              with zipfile.ZipFile(archive) as z:
+                  assert len(z.infolist()) == 297
+                  assert z.testzip() is None
+                  for item in z.infolist():
+                      p = pathlib.PurePosixPath(item.filename)
+                      assert not p.is_absolute() and '..' not in p.parts and '.git' not in p.parts
+                      assert not stat.S_ISLNK(item.external_attr >> 16)
+                      assert item.file_size < 100 * 1024 * 1024
+                      target = root.joinpath(*p.parts)
+                      if item.is_dir():
+                          target.mkdir(parents=True, exist_ok=True)
+                      else:
+                          target.parent.mkdir(parents=True, exist_ok=True)
+                          with z.open(item) as src, target.open('wb') as dst:
+                              shutil.copyfileobj(src, dst)
+                          mode = (item.external_attr >> 16) & 0o777
+                          if mode:
+                              target.chmod(mode)
+                  assert all(root.joinpath(*pathlib.PurePosixPath(i.filename).parts).exists() for i in z.infolist())
+                  print('Verified and extracted 297 archive entries')
+          PY
+      - name: Commit imported source
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then
+            echo 'Source is already imported.'
+          else
+            git commit -m 'Import complete verified VeloCY V4.5 source package'
+            git push origin HEAD:main
+          fi
