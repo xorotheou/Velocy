@@ -54,6 +54,13 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          # Preserve imported CI definitions outside the protected workflow directory.
+          mkdir -p docs/imported-workflows
+          for file in .github/workflows/*; do
+            if [ "$file" != '.github/workflows/import-velocy.yml' ] && ! git ls-files --error-unmatch "$file" >/dev/null 2>&1; then
+              mv "$file" docs/imported-workflows/
+            fi
+          done
           git add -A
           if git diff --cached --quiet; then
             echo 'Source is already imported.'
