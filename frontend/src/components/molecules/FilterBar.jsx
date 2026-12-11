@@ -1,0 +1,1 @@
+import InputField from '../atoms/InputField'; export default function FilterBar({value,onChange,placeholder='Filter...'}){ return <div className="filterBar"><InputField value={value} onChange={onChange} placeholder={placeholder} /></div>; }

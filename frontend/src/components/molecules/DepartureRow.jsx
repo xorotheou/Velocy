@@ -1,0 +1,1 @@
+import StatusDot from '../atoms/StatusDot'; export default function DepartureRow({route,headsign,minutes}){ return <div className="departureRow"><div><StatusDot status="live" /> {route}</div><div>{headsign}</div><div>{minutes} min</div></div>; }

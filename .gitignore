@@ -1,0 +1,14 @@
+# Runtime and local credentials
+.env
+.env.*
+!.env.example
+.runtime/
+*.pid
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+frontend/dist/
+backend/data/app_state.sqlite3*
+backend/data/trip_segments.json
+backend/data/gtfs.sqlite3

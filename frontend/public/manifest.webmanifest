@@ -1,0 +1,38 @@
+{
+  "name": "VeloCY V4.5",
+  "short_name": "VeloCY",
+  "description": "Cyprus transit planning, live tracking, and saved routes.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F8FBFD",
+  "theme_color": "#052C57",
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Plan trip",
+      "short_name": "Plan",
+      "url": "./#/planner",
+      "description": "Open the trip planner."
+    },
+    {
+      "name": "Live map",
+      "short_name": "Live",
+      "url": "./#/map",
+      "description": "Open the live vehicle map."
+    }
+  ]
+}

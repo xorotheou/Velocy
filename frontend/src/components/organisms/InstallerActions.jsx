@@ -1,0 +1,1 @@
+import Button from '../atoms/Button'; export default function InstallerActions({actions}){ return <div className="installerActions">{actions.map((a)=><Button key={a.label} onClick={a.onClick}>{a.label}</Button>)}</div>; }

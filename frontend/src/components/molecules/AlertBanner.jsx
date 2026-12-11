@@ -1,0 +1,1 @@
+import Badge from '../atoms/Badge'; export default function AlertBanner({title,detail,tone='warning'}){ return <div className={`alertBanner tone-${tone}`}><Badge tone={tone}>{tone}</Badge><div><strong>{title}</strong><p>{detail}</p></div></div>; }

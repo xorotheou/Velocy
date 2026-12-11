@@ -1,0 +1,35 @@
+{
+  "fontFamily": "-apple-system, BlinkMacSystemFont, \"SF Pro Display\", \"SF Pro Text\", Inter, system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
+  "scale": {
+    "largeTitle": {
+      "size": 28,
+      "weight": 600,
+      "lineHeight": 34
+    },
+    "title": {
+      "size": 22,
+      "weight": 600,
+      "lineHeight": 28
+    },
+    "subtitle": {
+      "size": 17,
+      "weight": 500,
+      "lineHeight": 22
+    },
+    "body": {
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 22
+    },
+    "caption": {
+      "size": 13,
+      "weight": 400,
+      "lineHeight": 18
+    },
+    "micro": {
+      "size": 11,
+      "weight": 500,
+      "lineHeight": 14
+    }
+  }
+}

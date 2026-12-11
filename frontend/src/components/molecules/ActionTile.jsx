@@ -1,0 +1,1 @@
+import CardSurface from '../atoms/CardSurface'; export default function ActionTile({title,detail,action}){ return <CardSurface className="actionTile"><div><h3>{title}</h3><p>{detail}</p></div>{action}</CardSurface>; }

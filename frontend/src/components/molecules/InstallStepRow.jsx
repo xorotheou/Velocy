@@ -1,0 +1,1 @@
+import StatusDot from '../atoms/StatusDot'; export default function InstallStepRow({label,status='idle'}){ return <div className="installStepRow"><StatusDot status={status} /><span>{label}</span></div>; }

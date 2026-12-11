@@ -1,0 +1,36 @@
+name: ci
+on:
+  push:
+  pull_request:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Restore bundled transit data
+        run: python tools/restore_transit_data.py
+      - name: Install backend deps
+        run: |
+          cd backend
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pytest
+      - name: Install frontend deps
+        run: |
+          cd frontend
+          npm ci
+      - name: Frontend build
+        run: |
+          cd frontend
+          npm run build
+      - name: Smoke test
+        run: |
+          python smoke_test.py
+      - name: Pytest
+        run: |
+          pytest -q

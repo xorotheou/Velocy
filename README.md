@@ -1,14 +1,61 @@
-# Velocy — VeloCY V4.5 Android migration
+# VeloCY V4.5 Final Production Bundle
 
-**Import status: partial.** The original architecture and feature-status documents are committed. The source archive, frontend, backend, assets and transport datasets have not yet been transferred to GitHub. Do not treat this repository as a complete application or start an Android migration from this partial snapshot.
+VeloCY V4.5 combines the working BusCy and VeloCy variants into one Cyprus bus platform with a FastAPI backend, React/Vite frontend, GTFS static feed support, route planning, map views, route-stop drilldown, favourites persistence, alerts persistence, smoke tests, CI, and both local and production installers.
 
-## Next step
 
-Import the prepared `Velocy-repository-import.zip` into the repository root, replacing this temporary README with the source README. The package includes a restoration tool for the two compressed datasets. Run `python3 tools/restore_transit_data.py` after import before backend tests or installers. Commit the imported source, verify the file inventory, and run tests before starting the Android migration.
+## UI refresh release candidate
 
-The repository is public. Review redistribution permission for the included source, graphics and transport data before publishing them.
+This bundle includes the completed Phase 1–7 UI refresh. The active UI is rendered from `frontend/src/App.jsx`; older page-router modules are archived under `frontend/src/legacy/pages/` for reference. See:
 
-## Original documentation
+- `RELEASE_NOTES_UI_REFRESH.md`
+- `docs/ui-redesign/PHASE7_FINAL_POLISH_QA_REPORT.md`
+- `docs/ui-redesign/RELEASE_CANDIDATE_CHECKLIST.md`
+- `docs/ui-redesign/ACTIVE_RENDER_PATH_MATRIX.md`
 
-- [Architecture](docs/ARCHITECTURE.md)
-- [Feature status](docs/FEATURE_STATUS.md)
+## Included installers
+
+### Local installer
+```bash
+python3 tools/restore_transit_data.py
+bash installer/install.sh
+bash installer/bin/manage.sh start
+```
+
+### Production installer
+```bash
+python3 tools/restore_transit_data.py
+sudo bash installer/production/deploy.sh --domain yourdomain.com --email you@example.com --https
+```
+
+## Ports
+- Preferred backend: `9443`
+- Preferred frontend: `9444`
+
+On first install/start, VeloCY V4.5 checks whether those ports are free. If not, it chooses the next free pair in its own reserved range and saves them permanently to `.runtime/velocy45_ports.env`. See `VELOCY45_FRESH_INSTALL_NOTES.md`.
+
+## Current scope verified
+- backend health and API catalogue
+- planner contract
+- route/stops feed loading
+- city feed status
+- route detail stops endpoint
+- favourite route persistence
+- frontend production build
+- local lifecycle scripts
+- production deployment assets for nginx, systemd, healthchecks, rollback
+
+## Logs
+
+Runtime and installer entrypoints write active diagnostics to `.runtime/logs/` and rewrite the current-session files on each start or restart so they stay small and easy to inspect:
+
+- `.runtime/logs/velocy45.log`
+- `.runtime/logs/backend.log`
+- `.runtime/logs/frontend.log`
+- `.runtime/logs/install.log`
+- `.runtime/logs/status.log`
+
+Each restart resets the active run, backend, frontend, and status logs, then records port cleanup, process launches, pid snapshots, and crash/exit details.
+
+## Repository import
+
+See `REPOSITORY_IMPORT.md` for compressed datasets, source archive changes and redistribution review.

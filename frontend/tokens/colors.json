@@ -1,0 +1,18 @@
+{
+  "primary": "#1E56DB",
+  "primaryLight": "#4C8DFF",
+  "accent": "#FF8A00",
+  "success": "#16A34A",
+  "warning": "#F59E0B",
+  "danger": "#EF4444",
+  "info": "#0EA5E9",
+  "live": "#22C55E",
+  "textPrimary": "#0F172A",
+  "textSecondary": "#475569",
+  "textMuted": "#94A3B8",
+  "border": "#E2E8F0",
+  "surface0": "#F8FAFC",
+  "surface1": "#FFFFFF",
+  "surface2": "#F1F5F9",
+  "surface3": "#E2E8F0"
+}

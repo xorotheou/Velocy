@@ -1,0 +1,10 @@
+{
+  "backend/data/gtfs.sqlite3": {
+    "sha256": "3b2b0d33985331a4acbcfb307e6844dfb47f2b3440dd1db34ae3ed3538104b8c",
+    "bytes": 98791424
+  },
+  "backend/data/trip_segments.json": {
+    "sha256": "3f9f3e0a4225cac94872f1cab3058de87980ccc4ab3f9e1b7942fdc21ce01776",
+    "bytes": 111441215
+  }
+}

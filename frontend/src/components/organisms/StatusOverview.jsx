@@ -1,0 +1,1 @@
+import KpiCard from '../molecules/KpiCard'; export default function StatusOverview({items=[]}){ return <div className="statusOverview">{items.map((it)=><KpiCard key={it.label} label={it.label} value={it.value} />)}</div>; }

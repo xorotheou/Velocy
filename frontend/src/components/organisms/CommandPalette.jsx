@@ -1,0 +1,1 @@
+import SearchPanel from '../molecules/SearchPanel'; export default function CommandPalette({value,onChange}){ return <div className="commandPalette"><SearchPanel value={value} onChange={onChange} placeholder="Search routes, stops, places" /></div>; }

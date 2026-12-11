@@ -1,0 +1,1 @@
+export default function RouteListRow({route,onOpen}){ return <button type="button" className="routeListRow" onClick={onOpen}><strong>{route.route_short_name || route.route_id}</strong><span>{route.route_long_name || 'Route'}</span></button>; }

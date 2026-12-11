@@ -1,0 +1,473 @@
+Use docs/fix.jpg as the visual reference for this UI revision.
+
+Modify the existing VeloCY V4 interface. Do NOT redesign the application from scratch. Preserve the existing visual language, colors, rounded cards, typography, route functionality, search, live map functionality, responsive behaviour, and existing data/API integrations.
+
+The annotated image shows the structural changes I want.
+
+============================================================
+1. MOVE THE MAIN NAVIGATION FROM THE BOTTOM TO THE TOP
+============================================================
+
+The current bottom navigation contains:
+
+- Home
+- Plan Trip
+- Routes
+- Live Map
+- Favorites
+
+REMOVE this navigation from the fixed/sticky bottom position.
+
+Move these same navigation choices into the upper section of the page.
+
+The top of the page should approximately become:
+
+1. VeloCY logo / brand
+2. User account / Login area
+3. Network / city selector dropdown
+4. Main navigation:
+   - Home
+   - Plan Trip
+   - Routes
+   - Live Map
+   - Favorites
+5. Destination search
+6. Main page content
+
+Do not leave a duplicate bottom navigation.
+
+The navigation should look intentional as a top navigation component rather than simply taking the old bottom component and placing it higher.
+
+On mobile it can be a horizontally distributed navigation bar, horizontally scrollable row if necessary, or intelligently compacted, but all five primary functions should remain easy to access.
+
+Highlight the current/active section exactly as the current navigation does.
+
+============================================================
+2. REPLACE THE LARGE CITY NETWORK BUTTON GRID
+============================================================
+
+The current large "CITY NETWORK / Switch the active network area" box is taking up too much vertical space.
+
+Remove the large grid of buttons:
+
+- Limassol
+- Nicosia
+- Larnaca
+- Paphos
+- Famagusta
+- Intercity
+- PAME
+
+Replace it with ONE compact dropdown / select control.
+
+Example concept:
+
+Network
+[ Limassol                         ▼ ]
+
+or:
+
+📍 Limassol                         ▼
+
+Tapping it opens the available networks:
+
+- Limassol
+- Nicosia
+- Larnaca
+- Paphos
+- Famagusta
+- Intercity
+- PAME
+
+The currently active network should still be clearly visible.
+
+Changing the dropdown must trigger exactly the same state/data behaviour as choosing one of the existing city/network buttons.
+
+Do NOT break the network-switching logic.
+
+The purpose is primarily to reclaim vertical space and make the UI considerably cleaner.
+
+============================================================
+3. ADD LOGIN / ACCOUNT CONTROL ABOVE NETWORK SELECTOR
+============================================================
+
+Add a user/account area ABOVE the network dropdown.
+
+When logged out it should offer something similar to:
+
+👤 Login
+
+or:
+
+👤 Sign in
+
+When authenticated it should instead be capable of showing:
+
+- user avatar/icon
+- user name or first name
+- account/profile access
+
+Keep this compact.
+
+Do not build a giant login card.
+
+The account control should feel like part of the header.
+
+If authentication is not yet implemented in the project, create the UI component and clean integration point rather than inventing fake production authentication.
+
+Use the project's existing authentication implementation if one already exists.
+
+============================================================
+4. NEW TOP PAGE STRUCTURE
+============================================================
+
+The approximate mobile hierarchy should therefore be:
+
+------------------------------------------------
+VeloCY logo
+------------------------------------------------
+Login / Account
+------------------------------------------------
+Network: Limassol ▼
+------------------------------------------------
+Home | Plan Trip | Routes | Live Map | Favorites
+------------------------------------------------
+Where do you want to go?             [location]
+------------------------------------------------
+Nearby Buses
+...
+------------------------------------------------
+Live Map
+...
+------------------------------------------------
+Discover / Guides
+...
+------------------------------------------------
+
+Spacing should be tighter than the current page.
+
+The large empty/header areas should be reduced.
+
+Do NOT make everything tiny, however. Keep touch targets appropriate for mobile.
+
+============================================================
+5. REMOVE THE CURRENT LOWER PROMOTIONAL BANNER
+============================================================
+
+The existing lower VeloCY promotional banner:
+
+"Move Cyprus, Together.
+Fast. Reliable. Connected.
+Learn more"
+
+should NOT occupy the marked purple area anymore.
+
+That part of the page should become a REAL user-content section.
+
+============================================================
+6. CREATE A "DISCOVER CYPRUS" / GUIDES SECTION
+============================================================
+
+Use the purple-marked region in docs/fix.jpg as the beginning of a proper discovery/content section.
+
+This section is intended for travellers as well as local transport users.
+
+Suggested heading:
+
+Discover Cyprus
+
+or:
+
+Explore Cyprus
+
+It should eventually support several content categories, including:
+
+- City Guides
+- Area Guides
+- Places to Visit
+- Attractions
+- Beaches
+- Food & Drink
+- Restaurants / Cafes
+- Nightlife
+- Events
+- Things To Do
+- Local Recommendations
+- Hidden Gems
+- Family Activities
+- Museums & Culture
+- Shopping
+- Accessible Places
+- Transport Tips
+
+Do NOT dump all of these categories onto the home screen.
+
+For the homepage create a compact, attractive preview section.
+
+For example:
+
+Discover Cyprus                     View all >
+
+[ City Guides card ]
+[ Things To Do card ]
+[ Local Picks card ]
+
+or horizontally scrollable cards.
+
+Another acceptable layout is category chips followed by featured cards.
+
+============================================================
+7. GUIDES MUST BECOME A REAL APPLICATION FEATURE
+============================================================
+
+Do not implement this section as a static promotional graphic.
+
+Create a reusable data-driven structure so that we can later populate it with real guide content.
+
+For example define reusable concepts such as:
+
+GuideCategory
+Guide
+GuideLocation
+Recommendation
+
+A guide should be capable of containing:
+
+- id
+- slug
+- title
+- subtitle
+- description
+- image
+- city/network
+- category
+- tags
+- latitude
+- longitude
+- transport information
+- nearby routes/stops where available
+- featured flag
+
+Do not over-engineer the backend if the project does not yet have guide data.
+
+It is acceptable initially to use structured local/mock guide data, PROVIDED the architecture is clearly designed for replacement with API/database content later.
+
+============================================================
+8. TRANSPORT + TOURISM INTEGRATION
+============================================================
+
+This is important.
+
+The guides should eventually distinguish VeloCY from a normal tourism guide.
+
+Where possible, design cards/detail screens so recommendations can later expose transport information such as:
+
+- nearest bus stop
+- routes serving the place
+- distance to stop
+- estimated travel time
+- "Plan trip here"
+- "Show on map"
+
+The purpose is to combine:
+
+PUBLIC TRANSPORT
++
+LOCAL DISCOVERY
++
+CITY / TRAVEL GUIDES
+
+into one coherent experience.
+
+Do not implement fake transport calculations if those services are not currently available. Create clean integration hooks for the existing trip planning and map systems instead.
+
+============================================================
+9. HOME PAGE DISCOVER COMPONENT
+============================================================
+
+For this iteration, the home page section should include:
+
+Header:
+Discover Cyprus                    View all >
+
+Then approximately 3–5 visually attractive cards.
+
+Example:
+
+[ Limassol Guide ]
+Old Town, Marina, beaches & places to visit
+Explore >
+
+[ Local Picks ]
+Popular places near you
+Explore >
+
+[ Things To Do ]
+Ideas based on your current area
+Explore >
+
+Cards may be horizontal-scroll cards on mobile.
+
+Keep them consistent with the existing soft VeloCY UI.
+
+Do not make them enormous.
+
+============================================================
+10. RESPONSIVE DESKTOP/TABLET BEHAVIOUR
+============================================================
+
+The screenshot is mobile-width but this must remain responsive.
+
+Mobile:
+- compact account row
+- dropdown network selector
+- top navigation row
+- content cards
+- no permanent bottom nav
+
+Tablet/desktop:
+- use available horizontal space
+- logo, account/network controls and navigation can become more horizontal
+- do not simply stretch mobile cards to huge widths
+- keep a sensible max content width
+
+============================================================
+11. CLEAN UP THE VERTICAL RHYTHM
+============================================================
+
+One major goal of this revision is reducing unnecessary vertical space.
+
+The user should reach:
+
+Nearby Buses
+and
+Live Map
+
+considerably sooner than in the current design.
+
+Remove/reduce:
+
+- oversized network box
+- excess header whitespace
+- unnecessary card padding
+- permanent bottom navigation
+- redundant labels
+
+But preserve enough whitespace for a polished modern UI.
+
+============================================================
+12. DO NOT BREAK EXISTING FUNCTIONS
+============================================================
+
+Before making changes identify the existing components responsible for:
+
+- active network
+- network selection
+- navigation
+- destination search
+- nearby buses
+- live map
+- favorites
+- route planning
+
+Reuse existing state and handlers.
+
+Do NOT replace working logic merely because the UI changes.
+
+This task is primarily an information-architecture and frontend-layout revision.
+
+============================================================
+13. COMPONENTIZE THE NEW STRUCTURE
+============================================================
+
+Use the project's existing component conventions.
+
+Conceptually the result may include components similar to:
+
+Header / BrandHeader
+AccountButton
+NetworkSelector
+PrimaryNavigation
+DestinationSearch
+NearbyBusesSection
+LiveMapPreview
+DiscoverSection
+GuideCard
+
+Names should follow the existing project's conventions rather than forcing these exact names.
+
+Avoid one giant Home component.
+
+============================================================
+14. VISUAL STYLE
+============================================================
+
+Continue the VeloCY visual language already present:
+
+- white / very light backgrounds
+- dark navy typography
+- cyan / turquoise primary accents
+- lime accent where appropriate
+- rounded cards
+- subtle shadows
+- clean transport-oriented UI
+- generous but controlled whitespace
+- friendly modern iconography
+
+Do NOT introduce an unrelated visual style.
+
+The new Discover section can have slightly richer imagery but should still clearly belong to the same VeloCY application.
+
+============================================================
+15. USE docs/fix.jpg
+============================================================
+
+Read and inspect:
+
+docs/fix.jpg
+
+Interpret the annotations as:
+
+GREEN:
+Move/restructure the existing primary navigation into the upper part of the interface and eliminate the permanent lower navigation bar.
+
+RED:
+Remove the oversized city/network selection area and replace it with the compact network dropdown arrangement described above.
+
+PURPLE:
+Replace the promotional area with substantive Discover / Guides / Recommendations functionality.
+
+The handwritten lines indicate regions and intent rather than pixel-perfect dimensions.
+
+============================================================
+16. IMPLEMENTATION PROCEDURE
+============================================================
+
+Before editing:
+1. Inspect the current home-page code.
+2. Locate network selection state and handlers.
+3. Locate main navigation implementation.
+4. Locate authentication/account support if present.
+5. Locate the promotional banner.
+6. Inspect docs/fix.jpg.
+
+Then implement the redesign.
+
+After implementation:
+
+- run existing tests
+- run lint/type checks
+- run the production build
+- fix errors
+- verify mobile responsiveness
+- verify network switching still works
+- verify all five navigation actions work
+- verify destination search still works
+- verify map and nearby-route components still render
+- verify no duplicate bottom navigation remains
+
+Do not stop after modifying the CSS if component changes are required.
+
+Do not give me a mockup only.
+
+Implement the changes in the actual application.

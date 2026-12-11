@@ -1,0 +1,1 @@
+export default function ErrorState({message='Something went wrong.',onRetry}){ return <div className="errorState"><p>{message}</p>{onRetry ? <button type="button" onClick={onRetry}>Retry</button> : null}</div>; }

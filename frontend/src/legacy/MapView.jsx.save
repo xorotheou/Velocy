@@ -1,0 +1,189 @@
+import React, { useMemo } from "react";
+import {
+  MapContainer,
+nano /root/bus/frontend/src/components/MapView.jsx  Marker,
+  Polyline,
+  TileLayer,
+  useMapEvents,
+} from "react-leaflet";
+import L from "leaflet";
+
+const defaultCenter = { lat: 34.7071, lon: 33.0226 }; // Limassol fallback
+
+function svgIcon(svg, size = [34, 34], anchor = [17, 17]) {
+  const uri = "data:image/svg+xml," + encodeURIComponent(svg);
+  return L.icon({ iconUrl: uri, iconSize: size, iconAnchor: anchor });
+}import React, { useMemo } from "react";
+import {
+  MapContainer,
+nano /root/bus/frontend/src/components/MapView.jsx  Marker,
+  Polyline,
+  TileLayer,
+  useMapEvents,
+} from "react-leaflet";
+import L from "leaflet";
+
+const defaultCenter = { lat: 34.7071, lon: 33.0226 }; // Limassol fallback
+
+function svgIcon(svg, size = [34, 34], anchor = [17, 17]) {
+  const uri = "data:image/svg+xml," + encodeURIComponent(svg);
+  return L.icon({ iconUrl: uri, iconSize: size, iconAnchor: anchor });
+}
+
+const startIcon = svgIcon(
+  `
+  <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">
+    <circle cx="18" cy="18" r="14" fill="#22c55e"/>
+    <circle cx="18" cy="18" r="8" fill="white"/>
+  </svg>
+`,
+  [36, 36],
+  [18, 18]
+);
+
+const endIcon = svgIcon(
+  `
+  <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">
+    <circle cx="18" cy="18" r="14" fill="#ef4444"/>
+    <circle cx="18" cy="18" r="8" fill="white"/>
+  </svg>
+`,
+  [36, 36],
+  [18, 18]
+);
+
+function busLabelIcon(label) {
+  const safe = (label || "").toString().slice(0, 6);
+  return L.divIcon({
+    className: "bus-marker",
+
+
+const startIcon = svgIcon(
+  `
+  <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">
+    <circle cx="18" cy="18" r="14" fill="#22c55e"/>
+    <circle cx="18" cy="18" r="8" fill="white"/>
+  </svg>
+`,
+  [36, 36],
+  [18, 18]
+);
+
+const endIcon = svgIcon(
+  `
+  <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">
+    <circle cx="18" cy="18" r="14" fill="#ef4444"/>
+    <circle cx="18" cy="18" r="8" fill="white"/>
+  </svg>
+`,
+  [36, 36],
+  [18, 18]
+);
+
+function busLabelIcon(label) {
+  const safe = (label || "").toString().slice(0, 6);
+  return L.divIcon({
+    className: "bus-marker",
+    html: `<div class="bus-marker__bubble"><div class="bus-marker__label">${
+      safe || "•"
+    }</div></div>`,
+    iconSize: [38, 38],
+    iconAnchor: [19, 19],
+  });
+}
+
+function ViewportEvents({ onBoundsChange }) {
+  useMapEvents({
+    moveend: (e) => {
+      if (!onBoundsChange) return;
+      const b = e.target.getBounds();
+      onBoundsChange({
+        min_lat: b.getSouth(),
+        min_lon: b.getWest(),
+        max_lat: b.getNorth(),
+        max_lon: b.getEast(),
+      });
+    },
+    zoomend: (e) => {
+      if (!onBoundsChange) return;
+      const b = e.target.getBounds();
+      onBoundsChange({
+        min_lat: b.getSouth(),
+        min_lon: b.getWest(),
+        max_lat: b.getNorth(),
+        max_lon: b.getEast(),
+      });
+    },
+  });
+  return null;
+}
+
+function isFiniteNumber(x) {
+  return typeof x === "number" && Number.isFinite(x);
+}
+
+export default function MapView({
+  center,
+  zoom = 13,
+  start,
+  end,
+  routeLine,
+  buses = [],
+  onBoundsChange = null,
+}) {
+  const mapCenter = useMemo(() => {
+    if (center && isFiniteNumber(center.lat) && isFiniteNumber(center.lon))
+      return { lat: center.lat, lng: center.lon };
+    if (start && isFiniteNumber(start.lat) && isFiniteNumber(start.lon))
+      return { lat: start.lat, lng: start.lon };
+    if (end && isFiniteNumber(end.lat) && isFiniteNumber(end.lon))
+      return { lat: end.lat, lng: end.lon };
+    return { lat: defaultCenter.lat, lng: defaultCenter.lon };
+  }, [center, start, end]);
+
+  const line = useMemo(() => {
+    if (!routeLine || !routeLine.length) return null;
+    const pts = routeLine
+      .filter((p) => p && isFiniteNumber(p.lat) && isFiniteNumber(p.lon))
+      .map((p) => [p.lat, p.lon]);
+    return pts.length ? pts : null;
+  }, [routeLine]);
+
+  const safeBuses = useMemo(() => {
+    return (Array.isArray(buses) ? buses : []).filter(
+      (b) => b && isFiniteNumber(b.lat) && isFiniteNumber(b.lon)
+    );
+  }, [buses]);
+
+  return (
+    <MapContainer
+      center={mapCenter}
+      zoom={zoom}
+      className="map"
+      zoomControl={false}
+      style={{ width: "100%", height: "100%" }}
+    >
+      <TileLayer
+        attribution="&copy; OpenStreetMap contributors"
+        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+      />
+
+      <ViewportEvents onBoundsChange={onBoundsChange} />
+
+      {start ? <Marker position={[start.lat, start.lon]} icon={startIcon} /> : null}
+      {end ? <Marker position={[end.lat, end.lon]} icon={endIcon} /> : null}
+      {line ? <Polyline positions={line} /> : null}
+
+      {safeBuses.map((b) => {
+        const label = b.route_label || b.route_short_name || b.route_id;
+        return (
+          <Marker
+            key={b.vehicle_id || b.id || `${b.lat},${b.lon}`}
+            position={[b.lat, b.lon]}
+            icon={busLabelIcon(label)}
+          />
+        );
+      })}
+    </MapContainer>
+  );
+}
